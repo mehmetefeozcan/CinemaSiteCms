@@ -1,0 +1,359 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="CinemaSiteCms.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="tr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - CinemaSite CMS</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151f32;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #f8fafc;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #10b981;
+            --border-color: #1e293b;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-color);
+            letter-spacing: -0.025em;
+            flex: 1;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex: 2;
+        }
+        .nav-right {
+            display: flex;
+            justify-content: flex-end;
+            flex: 1;
+        }
+        header a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        header a:hover {
+            color: var(--text-color);
+        }
+        header .logo:hover {
+            color: var(--text-color);
+        }
+        header .admin-link {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        header .admin-link:hover {
+            color: var(--text-color);
+            border-color: var(--accent);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        /* Form row styling */
+        .form-row {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-row label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .form-row input[type="text"],
+        .form-row input[type="password"],
+        .form-row textarea,
+        .form-row select {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+            transition: border-color 0.2s ease;
+        }
+        .form-row input:focus,
+        .form-row textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        /* Admin layout styling */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .admin-menu {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .admin-menu a, .admin-menu button, .admin-menu .lnk-btn {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        .admin-menu a:hover, .admin-menu button:hover, .admin-menu .lnk-btn:hover {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        /* Grid table styling */
+        .grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .grid-table th, .grid-table td {
+            padding: 1rem;
+            text-align: left;
+        }
+        .grid-table th {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .grid-table td {
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .grid-table tr:last-child td {
+            border-bottom: none;
+        }
+        .grid-table tr:hover td {
+            color: var(--text-color);
+            background-color: rgba(255,255,255,0.02);
+        }
+        /* Admin card styling */
+        .admin-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .admin-card h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        /* Message styling */
+        .message {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: #34d399;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .message.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: #f87171;
+        }
+        /* Buttons styling */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+        .btn.secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        .btn.secondary:hover {
+            background-color: var(--border-color);
+        }
+        .btn.danger {
+            background-color: var(--danger);
+        }
+        .btn.danger:hover {
+            background-color: var(--danger-hover);
+        }
+        .content-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            max-height: 300px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+        /* Editor styling */
+        .editor-wrapper {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px;
+            background-color: var(--card-bg);
+        }
+        .editor-toolbar button {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .editor-toolbar button:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        .editor-area {
+            min-height: 260px;
+            padding: 12px;
+            outline: none;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            font-family: inherit;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+                text-align: center;
+            }
+            .logo {
+                flex: none;
+            }
+            .nav-center {
+                flex: none;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .nav-right {
+                flex: none;
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <header>
+            <a href="/" class="logo">CinemaSite <span>Sinemaları</span></a>
+            <nav class="nav-center">
+                <a href="~/Default.aspx" runat="server">Ana Sayfa</a>
+                <a href="~/Hakkimizda.aspx" runat="server">Hakkımızda</a>
+                <a href="~/Filmler.aspx" runat="server">Filmler</a>
+                <a href="~/Iletisim.aspx" runat="server">İletişim</a>
+            </nav>
+            <div class="nav-right">
+                <a href="~/Admin/Default.aspx" runat="server" class="admin-link">Yönetim Paneli</a>
+            </div>
+        </header>
+        <div class="container">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - CinemaSite CMS. Tüm hakları saklıdır.</p>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
